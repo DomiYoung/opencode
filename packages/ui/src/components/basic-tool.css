@@ -61,10 +61,10 @@
     overflow: hidden;
     text-overflow: ellipsis;
     white-space: nowrap;
-    font-family: var(--font-family-sans);
+    font-family: var(--font-family-mono);
     font-size: var(--font-size-small);
     font-style: normal;
-    font-weight: var(--font-weight-medium);
+    font-weight: var(--font-weight-regular);
     line-height: var(--line-height-large);
     letter-spacing: var(--letter-spacing-normal);
     color: var(--text-weak);
@@ -86,12 +86,52 @@
     overflow: hidden;
     text-overflow: ellipsis;
     white-space: nowrap;
-    font-family: var(--font-family-sans);
-    font-size: var(--font-size-small);
+    font-family: var(--font-family-mono);
+    font-size: var(--font-size-x-small);
     font-style: normal;
     font-weight: var(--font-weight-regular);
     line-height: var(--line-height-large);
     letter-spacing: var(--letter-spacing-normal);
-    color: var(--text-weak);
+    color: var(--text-weaker);
+    padding: 1px 4px;
+    background: var(--surface-base);
+    border-radius: 3px;
+  }
+}
+
+/* Tool output with gradient mask for overflow */
+[data-component="tool-output"] {
+  position: relative;
+
+  &[data-scrollable] {
+    /* Gradient mask at bottom when content overflows */
+    &::after {
+      content: "";
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      height: 40px;
+      background: linear-gradient(
+        to bottom,
+        transparent 0%,
+        var(--surface-inset-base) 100%
+      );
+      pointer-events: none;
+      opacity: 0;
+      transition: opacity 0.2s ease;
+    }
+
+    /* Show gradient when scrollable */
+    &[data-has-overflow="true"]::after {
+      opacity: 1;
+    }
+  }
+}
+
+/* Collapsible tool content with smooth transitions */
+[data-component="collapsible"] {
+  [data-slot="collapsible-content"] {
+    transition: height 0.2s ease-out;
   }
 }

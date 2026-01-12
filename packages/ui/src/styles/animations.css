@@ -1,6 +1,11 @@
 :root {
   --animate-pulse: pulse-opacity 2s ease-in-out infinite;
+  --animate-blink: claude-blink 1s linear infinite;
+  --animate-spin: claude-spin 1s linear infinite;
+  --animate-fade-in: claude-fade-in 0.3s ease-out forwards;
 }
+
+/* ===== Original OpenCode Animations ===== */
 
 @keyframes pulse-opacity {
   0%,
@@ -31,6 +36,126 @@
     opacity: 1;
     transform: translateY(0);
   }
+}
+
+/* ===== Claude Code Style Animations ===== */
+
+/* Spinner rotation */
+@keyframes claude-spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* Blinking for in-progress states */
+@keyframes claude-blink {
+  0%, 100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0;
+  }
+}
+
+/* Soft blink for thinking indicator */
+@keyframes claude-blink-soft {
+  0%, 100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.3;
+  }
+}
+
+/* Fade in animation */
+@keyframes claude-fade-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+/* Fade in with slide up */
+@keyframes claude-fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Pulse for status indicators */
+@keyframes claude-pulse {
+  0%, 100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+  50% {
+    transform: scale(1.1);
+    opacity: 0.8;
+  }
+}
+
+/* Text streaming effect - cursor blink */
+@keyframes claude-cursor-blink {
+  0%, 50% {
+    opacity: 1;
+  }
+  51%, 100% {
+    opacity: 0;
+  }
+}
+
+/* Border chase animation for permission prompts */
+@keyframes claude-border-chase {
+  from {
+    --border-angle: 0deg;
+  }
+  to {
+    --border-angle: 360deg;
+  }
+}
+
+/* ===== Utility Classes ===== */
+
+.claude-animate-spin {
+  animation: claude-spin 1s linear infinite;
+}
+
+.claude-animate-blink {
+  animation: claude-blink 1s linear infinite;
+}
+
+.claude-animate-blink-soft {
+  animation: claude-blink-soft 1s linear infinite;
+}
+
+.claude-animate-fade-in {
+  animation: claude-fade-in 0.3s ease-out forwards;
+}
+
+.claude-animate-fade-up {
+  animation: claude-fade-up 0.4s ease-out forwards;
+}
+
+.claude-animate-pulse {
+  animation: claude-pulse 2s ease-in-out infinite;
+}
+
+/* Streaming text cursor */
+.claude-streaming-cursor::after {
+  content: "▋";
+  animation: claude-cursor-blink 1s step-end infinite;
+  margin-left: 2px;
+  color: var(--text-base);
 }
 
 .fade-up-text {

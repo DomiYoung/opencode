@@ -111,13 +111,75 @@
   }
 }
 
+/* Claude Code style reasoning/thinking block */
 [data-component="reasoning-part"] {
   width: 100%;
-  opacity: 0.5;
+  margin-top: 16px;
+
+  [data-slot="reasoning-header"] {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 8px;
+  }
+
+  [data-slot="reasoning-indicator"] {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background-color: var(--text-weak);
+    flex-shrink: 0;
+    transition: background-color 0.2s ease;
+
+    &[data-active="true"] {
+      background-color: var(--text-base);
+      animation: claude-blink-soft 1s linear infinite;
+    }
+  }
+
+  [data-slot="reasoning-label"] {
+    font-family: var(--font-family-sans);
+    font-size: var(--font-size-small);
+    font-style: italic;
+    font-weight: var(--font-weight-regular);
+    line-height: var(--line-height-large);
+    color: var(--text-weak);
+  }
+
+  [data-slot="reasoning-content"] {
+    padding-left: 14px;
+    border-left: 1px solid var(--border-weaker-base);
+    margin-left: 3px;
+  }
 
   [data-component="markdown"] {
-    margin-top: 24px;
-    font-style: italic !important;
+    font-style: italic;
+    color: var(--text-weak);
+    font-size: var(--font-size-small);
+
+    p, li, span {
+      font-style: italic;
+    }
+
+    p {
+      margin-top: 4px;
+      margin-bottom: 4px;
+    }
+
+    p:first-child {
+      margin-top: 0;
+    }
+  }
+
+  /* Streaming state - add cursor effect */
+  &[data-streaming="true"] {
+    [data-slot="reasoning-content"]::after {
+      content: "▋";
+      animation: claude-cursor-blink 1s step-end infinite;
+      margin-left: 2px;
+      color: var(--text-weak);
+      font-style: normal;
+    }
   }
 }
 

@@ -1,6 +1,79 @@
+/* Base spinner styles */
 [data-component="spinner"] {
   color: var(--text-base);
   flex-shrink: 0;
+}
+
+/* Claude Code style - circular border spinner */
+[data-component="spinner"][data-variant="claude"] {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  [data-slot="spinner-circle"] {
+    border-radius: 50%;
+    border: 2px solid var(--border-base);
+    border-top-color: transparent;
+    animation: spinner-rotate 1s linear infinite;
+  }
+
+  /* Size variants */
+  &.spinner-small {
+    width: 12px;
+    height: 12px;
+
+    [data-slot="spinner-circle"] {
+      width: 12px;
+      height: 12px;
+      border-width: 1.5px;
+    }
+  }
+
+  &.spinner-medium {
+    width: 14px;
+    height: 14px;
+
+    [data-slot="spinner-circle"] {
+      width: 14px;
+      height: 14px;
+      border-width: 2px;
+    }
+  }
+
+  &.spinner-large {
+    width: 18px;
+    height: 18px;
+
+    [data-slot="spinner-circle"] {
+      width: 18px;
+      height: 18px;
+      border-width: 2px;
+    }
+  }
+}
+
+/* Original grid style spinner */
+[data-component="spinner"][data-variant="grid"] {
   width: 18px;
   aspect-ratio: 1;
+}
+
+/* Spinner rotation animation */
+@keyframes spinner-rotate {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* Blinking animation for in-progress states */
+@keyframes spinner-blink {
+  0%, 100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0;
+  }
 }

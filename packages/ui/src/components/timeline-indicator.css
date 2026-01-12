@@ -1,0 +1,120 @@
+/* Timeline Indicator - Claude Code style */
+
+[data-component="timeline-indicator"] {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding-left: 0;
+}
+
+/* Timeline dot - the status circle */
+[data-slot="timeline-dot"] {
+  position: relative;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background-color: var(--text-weak);
+  flex-shrink: 0;
+  z-index: 2;
+  transition: background-color 0.2s ease;
+}
+
+/* Timeline vertical line */
+[data-slot="timeline-line"] {
+  position: absolute;
+  top: 10px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 1px;
+  height: calc(100% - 10px);
+  background-color: var(--border-base);
+  z-index: 1;
+}
+
+/* Status colors */
+[data-component="timeline-indicator"][data-status="idle"] {
+  [data-slot="timeline-dot"] {
+    background-color: var(--text-weak);
+  }
+}
+
+[data-component="timeline-indicator"][data-status="running"] {
+  [data-slot="timeline-dot"] {
+    background-color: var(--text-base);
+    animation: timeline-blink 1s linear infinite;
+  }
+}
+
+[data-component="timeline-indicator"][data-status="success"] {
+  [data-slot="timeline-dot"] {
+    background-color: #74c991;
+  }
+}
+
+[data-component="timeline-indicator"][data-status="error"] {
+  [data-slot="timeline-dot"] {
+    background-color: #c74e39;
+  }
+}
+
+[data-component="timeline-indicator"][data-status="warning"] {
+  [data-slot="timeline-dot"] {
+    background-color: #e1c08d;
+  }
+}
+
+/* Hide line when not needed */
+[data-component="timeline-indicator"][data-show-line="false"] {
+  [data-slot="timeline-line"] {
+    display: none;
+  }
+}
+
+/* Timeline content wrapper */
+[data-slot="timeline-content"] {
+  flex: 1;
+  min-width: 0;
+  padding-left: 12px;
+}
+
+/* Blinking animation for running state */
+@keyframes timeline-blink {
+  0%, 100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0;
+  }
+}
+
+/* Timeline Container */
+[data-component="timeline-container"] {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+}
+
+/* Session turn with timeline integration */
+[data-component="session-turn-timeline"] {
+  display: flex;
+  gap: 12px;
+  padding-left: 8px;
+
+  [data-slot="timeline-rail"] {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: 16px;
+    flex-shrink: 0;
+  }
+
+  [data-slot="timeline-dot"] {
+    margin-top: 6px;
+  }
+
+  [data-slot="timeline-content"] {
+    flex: 1;
+    min-width: 0;
+  }
+}

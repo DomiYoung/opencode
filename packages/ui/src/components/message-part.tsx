@@ -591,11 +591,29 @@ PART_MAPPING["reasoning"] = function ReasoningPartDisplay(props) {
   const part = props.part as ReasoningPart
   const text = () => part.text.trim()
   const throttledText = createThrottledValue(text)
+  
+  // Check if this is the last reasoning part (still being streamed)
+  const isStreaming = () => {
+    // If the part has no text yet or is very short, it's likely still streaming
+    const currentText = throttledText()
+    return currentText && currentText.length < 50
+  }
 
   return (
     <Show when={throttledText()}>
-      <div data-component="reasoning-part">
-        <Markdown text={throttledText()} cacheKey={part.id} />
+      <div 
+        data-component="reasoning-part"
+        data-streaming={isStreaming()}
+      >
+        <div data-slot="reasoning-header">
+          <div data-slot="reasoning-indicator" data-active={isStreaming()} />
+          <span data-slot="reasoning-label">
+            {isStreaming() ? "Thinking..." : "Thought"}
+          </span>
+        </div>
+        <div data-slot="reasoning-content">
+          <Markdown text={throttledText()} cacheKey={part.id} />
+        </div>
       </div>
     </Show>
   )
